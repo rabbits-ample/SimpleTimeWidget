@@ -81,6 +81,11 @@ export class TimeInput extends Component<InputProps> {
     }
 
     render(): ReactNode {
+        if(this.getCurrentHourValue()){
+            this.state.hourValue = this.getCurrentHourValue()
+            this.state.minuteValue = this.getCurrentMinuteValue()
+            this.state.ampmValue = this.getCurrentAMPMValue()
+        }
         const labelledby = `${this.props.id}-label`
             + (this.props.hasError ? ` ${this.props.id}-error` : "");
         if(this.props.disabled && this.props.showAsText){
